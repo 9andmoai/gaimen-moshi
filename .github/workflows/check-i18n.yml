@@ -1,10 +1,8 @@
 name: Check translations
 on:
   pull_request:
-    paths: ["i18n/**", "questions.js", "tools/check-i18n.js"]
   push:
     branches: [main]
-    paths: ["i18n/**", "questions.js", "tools/check-i18n.js"]
 permissions:
   contents: read
 jobs:
