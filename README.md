@@ -20,7 +20,7 @@ A free practice test for the knowledge test you take when converting a foreign d
 
 ## Help us / 手伝ってください
 
-Native speakers can fix translations directly in the browser. See **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+Native speakers: open the **[review page](https://9andmoai.github.io/gaimen-moshi/review.html)** to see all questions side by side and send notes, or fix translations directly in the browser. See **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 Found a mistake? Press "Report a mistake" under any question, or [open an issue](https://github.com/9andmoai/gaimen-moshi/issues/new/choose).
 
 ## Files
@@ -30,6 +30,7 @@ Found a mistake? Press "Report a mistake" under any question, or [open an issue]
 | `questions.js` | Japanese source: 64 questions, answers (○/×), law articles |
 | `i18n/<code>.js` | One file per language |
 | `app.js`, `index.html` | The app (plain JavaScript, no build step) |
+| `review.html` | Review page for translators (all questions side by side) |
 | `tools/check-i18n.js` | Checks every language has every question and UI text |
 
 Run locally: open `index.html` through any static server.

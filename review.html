@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Translation review / 翻訳チェック | gaimen-moshi</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--sub:#5b6575;--line:#dfe3ea;--accent:#1f5fd1;--warn:#fff6dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;font-family:"Segoe UI",Roboto,"Noto Sans","Nirmala UI","Myanmar Text","Leelawadee UI","Khmer UI","Microsoft YaHei","Malgun Gothic",Tahoma,Arial,sans-serif}
+.ja{font-family:"Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif}
+[lang=zh]{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+[lang=ko]{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;position:sticky;top:0;z-index:2}
+header .row{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+h1{font-size:18px;margin:0;flex:1 1 auto}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.warn{background:var(--warn)}
+select,button{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);cursor:pointer}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.q.noted{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.qh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 14px;background:#f0f3f8;font-size:14px;color:var(--sub)}
+.qh b{color:var(--ink);font-size:15px}
+.mark{font-family:"Yu Gothic UI",sans-serif;font-weight:700;color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.col{padding:10px 14px;border-top:1px solid var(--line)}
+.col+.col{border-left:1px solid var(--line)}
+.col h3{margin:0 0 4px;font-size:12px;color:var(--sub);font-weight:600;letter-spacing:.03em}
+.col p{margin:0 0 6px}
+.col .e{color:var(--sub);font-size:14px}
+.note{display:flex;gap:8px;padding:8px 14px;border-top:1px solid var(--line);align-items:flex-start}
+.note textarea{flex:1;font:inherit;font-size:14px;min-height:38px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+.note a{font-size:13px;white-space:nowrap;padding-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-top:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
+th{color:var(--sub);font-weight:600;width:110px}
+.bar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+.bar .row{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.sub{color:var(--sub);font-size:13px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.col+.col{border-left:0}}
+</style>
+</head>
+<body>
+<header><div class="row">
+  <h1>Translation review / 翻訳チェック</h1>
+  <label>Language <select id="lang" aria-label="Language"></select></label>
+  <label><input type="checkbox" id="showEn" checked> English</label>
+  <label><input type="checkbox" id="onlyNoted"> Only my notes</label>
+  <a href="./">← Practice test</a>
+</div></header>
+
+<main>
+  <div class="box">
+    <p style="margin-top:0"><b>Thank you for helping!</b> This page shows all 64 questions side by side: the Japanese original, English, and your language.
+    Please read your language and write a note where the meaning is different or the wording is unnatural.</p>
+    <ul style="margin:0;padding-inline-start:20px">
+      <li>The Japanese text is the original. English is only a help.</li>
+      <li>The test is true/false (○/×). Check small words carefully: "except", "only", "must", "may", numbers (5 m, 30 m, 3 seconds…).</li>
+      <li>Your notes are saved in this browser only. When you finish, press <b>Copy my notes</b> and send them to us any way you like (message, comment, email), or press <b>Send on GitHub</b>.</li>
+      <li>Please do not write personal information.</li>
+    </ul>
+    <p class="sub ja" style="margin-bottom:0">日本語の原文・英語・翻訳を全64問並べた確認用ページです。直したい問題にメモを書き、最後に「Copy my notes」でまとめてコピーして送ってください。メモはこのブラウザにだけ保存されます。</p>
+  </div>
+  <div class="box warn" id="status"></div>
+  <div id="list"></div>
+  <div class="box">
+    <h2 style="font-size:16px;margin:0 0 6px">Screen text / 画面の文</h2>
+    <table id="ui"></table>
+  </div>
+</main>
+
+<div class="bar"><div class="row">
+  <span id="count" class="sub"></span>
+  <button class="primary" id="copy">Copy my notes</button>
+  <button id="send">Send on GitHub</button>
+  <button id="clear">Clear notes</button>
+  <span id="msg" class="sub" aria-live="polite"></span>
+</div></div>
+
+<script src="questions.js"></script>
+<script>
+(function () {
+  var REPO = "https://github.com/9andmoai/gaimen-moshi";
+  var LANGS = [["en","English"],["vi","Tiếng Việt"],["zh","中文（简体）"],["pt","Português"],["tl","Tagalog"],["ne","नेपाली"],["id","Bahasa Indonesia"],["ko","한국어"],["my","မြန်မာ"],["si","සිංහල"],["es","Español"],["th","ไทย"],["km","ខ្មែរ"],["mn","Монгол"],["ru","Русский"],["uk","Українська"],["hi","हिन्दी"],["ur","اردو"],["ar","العربية"],["fa","فارسی"]];
+  var RTL = { ar: 1, fa: 1, ur: 1 };
+  var D = {};
+  window.I18N = { add: function (c, d) { D[c] = d; } };
+  var $ = function (id) { return document.getElementById(id); };
+  var Q = window.QUESTIONS;
+  var lang, notes = {};
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function load(code, cb) {
+    if (D[code]) return cb();
+    var s = document.createElement("script"); s.src = "i18n/" + code + ".js"; s.onload = cb; s.onerror = cb; document.head.appendChild(s);
+  }
+  function key() { return "gm_review_" + lang; }
+  function saveNotes() { try { localStorage.setItem(key(), JSON.stringify(notes)); } catch (e) {} }
+  function readNotes() { try { return JSON.parse(localStorage.getItem(key()) || "{}"); } catch (e) { return {}; } }
+  function name(c) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === c) return LANGS[i][1]; return c; }
+  function attrs(c) { return ' lang="' + c + '"' + (RTL[c] ? ' dir="rtl"' : ' dir="ltr"'); }
+
+  LANGS.forEach(function (l) { var o = document.createElement("option"); o.value = l[0]; o.textContent = l[1] + " (" + l[0] + ")"; $("lang").appendChild(o); });
+
+  function noteText() {
+    var lines = ["Translation review: " + name(lang) + " (" + lang + ")", ""];
+    Q.forEach(function (q) { if (notes[q.id]) lines.push("Q" + q.id + ": " + notes[q.id].trim()); });
+    if (notes.ui) lines.push("UI: " + notes.ui.trim());
+    return lines.join("\n");
+  }
+  function count() {
+    var n = Object.keys(notes).filter(function (k) { return notes[k] && notes[k].trim(); }).length;
+    $("count").textContent = n + " note" + (n === 1 ? "" : "s");
+  }
+
+  function render() {
+    var t = D[lang], en = D.en, showEn = $("showEn").checked && lang !== "en", only = $("onlyNoted").checked;
+    document.title = "Translation review: " + name(lang) + " | gaimen-moshi";
+    if (!t) { $("list").innerHTML = '<div class="box">Could not load i18n/' + esc(lang) + '.js</div>'; return; }
+    $("status").innerHTML = t.reviewed
+      ? "This language is marked as <b>reviewed</b>. Corrections are still welcome."
+      : "This translation was made with AI and <b>has not been checked by a native speaker yet</b>. / この翻訳はまだネイティブ未確認です。";
+    var n = showEn ? 3 : 2, html = "";
+    Q.forEach(function (q) {
+      var tr = (t.q && t.q[q.id]) || ["", ""], e = (en.q && en.q[q.id]) || ["", ""], note = notes[q.id] || "";
+      if (only && !note.trim()) return;
+      var rep = REPO + "/issues/new?template=mistake.yml&title=" + encodeURIComponent("[Q" + q.id + "][" + lang + "] ") + "&qid=" + q.id + "&language=" + encodeURIComponent(lang);
+      html += '<section class="q' + (note.trim() ? " noted" : "") + '" id="q' + q.id + '">' +
+        '<div class="qh"><b>Q' + q.id + '</b><span>Answer: <span class="mark">' + (q.a ? "○ true" : "× false") + '</span></span><span class="ja">' + esc(q.ref) + '</span></div>' +
+        '<div class="cols" style="--n:' + n + '">' +
+        '<div class="col ja" lang="ja"><h3>日本語 (original)</h3><p>' + esc(q.q) + '</p><p class="e">' + esc(q.e) + '</p></div>' +
+        (showEn ? '<div class="col" lang="en"><h3>English</h3><p>' + esc(e[0]) + '</p><p class="e">' + esc(e[1]) + '</p></div>' : "") +
+        '<div class="col"' + attrs(lang) + '><h3>' + esc(name(lang)) + '</h3><p>' + esc(tr[0]) + '</p><p class="e">' + esc(tr[1]) + '</p></div>' +
+        '</div>' +
+        '<div class="note"><textarea data-id="' + q.id + '" placeholder="Note for Q' + q.id + ' (what is wrong, and a better wording)"' + attrs(lang) + '>' + esc(note) + '</textarea>' +
+        '<a href="' + rep + '" target="_blank" rel="noopener">Report on GitHub</a></div>' +
+        '</section>';
+    });
+    $("list").innerHTML = html || '<div class="box">No notes yet.</div>';
+    var rows = "";
+    Object.keys(en.ui).forEach(function (k) {
+      var a = en.ui[k], b = t.ui ? t.ui[k] : "";
+      if (Array.isArray(a)) { a = a.join(" / "); b = Array.isArray(b) ? b.join(" / ") : b; }
+      rows += '<tr><th>' + esc(k) + '</th>' + (lang !== "en" ? '<td lang="en">' + esc(a) + '</td>' : "") + '<td' + attrs(lang) + '>' + esc(b) + '</td></tr>';
+    });
+    rows += '<tr><th>note</th><td colspan="2"><textarea data-id="ui" style="width:100%;font:inherit;font-size:14px;min-height:38px" placeholder="Note for the screen text"' + attrs(lang) + '>' + esc(notes.ui || "") + '</textarea></td></tr>';
+    $("ui").innerHTML = rows;
+    count();
+  }
+
+  document.addEventListener("input", function (ev) {
+    var id = ev.target.getAttribute && ev.target.getAttribute("data-id");
+    if (!id) return;
+    notes[id] = ev.target.value; if (!notes[id].trim()) delete notes[id];
+    saveNotes(); count();
+    var sec = $("q" + id); if (sec) sec.classList.toggle("noted", !!notes[id]);
+  });
+
+  function setLang(c) {
+    lang = c; $("lang").value = c; notes = readNotes();
+    history.replaceState(null, "", "?lang=" + c);
+    load("en", function () { load(c, render); });
+  }
+  $("lang").onchange = function () { setLang(this.value); };
+  $("showEn").onchange = render;
+  $("onlyNoted").onchange = render;
+  $("copy").onclick = function () {
+    var txt = noteText();
+    var done = function () { $("msg").textContent = "Copied. Paste it into a message to us."; };
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () { prompt("Copy:", txt); });
+    else prompt("Copy:", txt);
+  };
+  $("send").onclick = function () {
+    var txt = noteText();
+    var url = REPO + "/issues/new?template=translation-review.yml&title=" + encodeURIComponent("[review][" + lang + "] ") +
+      "&language=" + encodeURIComponent(lang) + "&notes=" + encodeURIComponent(txt);
+    if (url.length > 7500) { $("msg").textContent = "Too long for a link. Press Copy my notes and paste it into the form."; url = url.split("&notes=")[0]; }
+    window.open(url, "_blank", "noopener");
+  };
+  $("clear").onclick = function () {
+    if (!confirm("Delete all your notes for " + name(lang) + "?")) return;
+    notes = {}; saveNotes(); render();
+  };
+
+  var m = /[?&]lang=([a-z]{2,3})/.exec(location.search), want = m ? m[1] : "";
+  if (!LANGS.some(function (l) { return l[0] === want; })) {
+    var nav = (navigator.languages || [navigator.language || "en"]).map(function (x) { return x.toLowerCase().split("-")[0].replace("fil", "tl"); });
+    want = "en";
+    for (var i = 0; i < nav.length; i++) if (LANGS.some(function (l) { return l[0] === nav[i]; })) { want = nav[i]; break; }
+  }
+  setLang(want);
+})();
+</script>
+</body>
+</html>

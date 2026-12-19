@@ -17,7 +17,16 @@ You need a free GitHub account. You can write in any language.
 
 問題の解説の下にある「間違いを報告」を押すと、問題番号と言語が入った報告フォームが開きます。
 
-## 2. Fix a translation in your browser / ブラウザで翻訳を直す
+## 2. Review a whole language (easiest) / 言語全体をまとめて確認する
+
+Open **https://9andmoai.github.io/gaimen-moshi/review.html** and choose your language.
+All 64 questions are shown side by side (Japanese original, English, your language).
+Write a note under any question, then press **Copy my notes** and send them to us any way you like,
+or press **Send on GitHub**. No coding needed.
+
+全64問を日本語・英語・翻訳で並べた確認ページです。メモを書いてまとめて送れます。
+
+## 2b. Fix a translation in your browser / ブラウザで翻訳を直す
 
 1. Open the file for your language: `i18n/<code>.js` (for example `i18n/vi.js`).
 2. Press the **pencil icon** (Edit this file).

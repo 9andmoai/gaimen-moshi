@@ -98,7 +98,7 @@
     $("showja").parentNode.style.display = lang === "ja" ? "none" : "flex";
     var reviewed = lang === "ja" || (D[lang] && D[lang].reviewed);
     $("t-notice").innerHTML = "<b>" + esc(ui("noticeHead")) + "</b> " + esc(ui("notice")) +
-      (reviewed ? "" : "<br><br>" + esc(ui("unreviewed")) + ' <a href="' + REPO + '/blob/main/CONTRIBUTING.md">' + esc(ui("help")) + "</a>");
+      (reviewed ? "" : "<br><br>" + esc(ui("unreviewed")) + ' <a href="review.html?lang=' + encodeURIComponent(lang) + '">' + esc(ui("help")) + "</a>");
     $("b-quit").textContent = ui("quit");
     $("b-again").textContent = ui("again");
     $("b-home").textContent = ui("home");
