@@ -15,7 +15,8 @@ ui: {
  "correct": "Benar", "wrong": "Salah", "answer": "Jawaban benar",
  "pass": "Anda mencapai nilai lulus!", "fail": "Perlu 45 jawaban benar untuk lulus. Coba lagi.",
  "noReview": "Belum ada soal yang salah.", "your": "Jawaban Anda",
- "footer": "Undang-undang diperiksa: Desember 2026. Undang-undang bisa berubah.", "about": "Tentang situs ini", "report": "Laporkan kesalahan"
+ "footer": "Undang-undang diperiksa: Desember 2026. Undang-undang bisa berubah.", "about": "Tentang situs ini", "report": "Laporkan kesalahan",
+ "aboutText": [["Ini bukan soal resmi","Semua soal ditulis sendiri berdasarkan Undang-Undang Lalu Lintas Jalan Jepang dan aturan terkait. Kami tidak memakai soal dari polisi, sekolah mengemudi, atau buku soal komersial. Selalu periksa informasi polisi prefektur Anda tentang isi tes, bahasa, dan prosedurnya."],["Ketepatan","Undang-undang diperiksa per Desember 2026. Undang-undang bisa berubah dan soal bisa mengandung kesalahan. Kami tidak bertanggung jawab atas hasil penggunaan situs ini."],["Privasi","Anda tidak perlu memasukkan nama atau email. Bahasa yang dipilih dan nomor soal yang salah hanya disimpan di browser Anda dan tidak dikirim ke mana pun. Saat ini tidak ada analitik atau iklan."],["Laporkan kesalahan","Jika menemukan kesalahan pada soal atau terjemahan, beri tahu kami lewat GitHub beserta nomor soalnya."]]
 },
 q: {
 1: ["Saat lampu berubah kuning, pengemudi tidak boleh melewati posisi berhenti, kecuali sudah terlalu dekat sehingga tidak bisa berhenti dengan aman.", "Kuning pada dasarnya berarti berhenti. Anda boleh terus hanya jika, saat lampu berubah kuning, Anda sudah terlalu dekat untuk berhenti dengan aman."],

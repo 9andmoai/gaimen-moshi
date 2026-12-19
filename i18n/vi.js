@@ -35,7 +35,8 @@ ui: {
  "your": "Câu trả lời của bạn",
  "footer": "Ngày kiểm tra luật: tháng 12/2026. Luật có thể thay đổi.",
  "about": "Giới thiệu trang",
- "report": "Báo lỗi"
+ "report": "Báo lỗi",
+ "aboutText": [["Đây không phải câu hỏi chính thức","Tất cả câu hỏi được tự soạn dựa trên Luật Giao thông Đường bộ Nhật Bản và các quy định liên quan. Không sử dụng câu hỏi của cảnh sát, trường dạy lái xe hay sách bài tập thương mại. Hãy luôn kiểm tra thông tin của cảnh sát tỉnh nơi bạn thi về nội dung, ngôn ngữ và thủ tục."],["Độ chính xác","Luật được kiểm tra vào thời điểm tháng 12/2026. Luật có thể thay đổi và câu hỏi có thể có sai sót. Chúng tôi không chịu trách nhiệm về kết quả khi sử dụng trang này."],["Quyền riêng tư","Bạn không cần nhập tên hay email. Ngôn ngữ đã chọn và số thứ tự các câu làm sai chỉ được lưu trong trình duyệt của bạn và không được gửi đi đâu. Hiện tại trang không dùng công cụ phân tích truy cập hay quảng cáo."],["Báo lỗi","Nếu thấy lỗi trong câu hỏi hoặc bản dịch, xin hãy báo qua GitHub kèm số thứ tự câu hỏi."]]
 },
 q: {
 1: ["Khi đèn chuyển sang vàng, người lái xe không được đi quá vị trí phải dừng, trừ khi lúc đó đã quá gần vị trí này và không thể dừng lại an toàn.","Đèn vàng về cơ bản là phải dừng. Chỉ được đi tiếp nếu khi đèn chuyển vàng bạn đã quá gần vị trí phải dừng và không thể dừng an toàn."],

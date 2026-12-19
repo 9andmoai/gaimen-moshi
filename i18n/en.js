@@ -35,7 +35,8 @@ ui: {
  "your": "Your answer",
  "footer": "Laws checked: December 2026. Laws may change.",
  "about": "About this site",
- "report": "Report a mistake"
+ "report": "Report a mistake",
+ "aboutText": [["These are not official questions","All questions were written independently, based on Japan's Road Traffic Act and related rules. No police, driving-school or commercial questions were used. Always check your prefectural police for the real test content, languages and procedures."],["Accuracy","The laws were checked as of December 2026. Laws may change and questions may contain mistakes. We cannot take responsibility for results from using this site."],["Privacy","You never enter your name or email. Your language and the numbers of questions you got wrong are saved only in your browser and are never sent anywhere. No analytics or ads are used at the moment."],["Report a mistake","If you find an error in a question or translation, please tell us on GitHub with the question number."]]
 },
 q: {
 1: ["When the light turns yellow, a driver must not go beyond the stopping position, unless the driver is already so close to it that they cannot stop safely.","Yellow basically means stop. You may go on only if, when it turned yellow, you were too close to the stopping position to stop safely."],

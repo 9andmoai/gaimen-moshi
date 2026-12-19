@@ -15,7 +15,8 @@ ui: {
  "correct": "Tama", "wrong": "Mali", "answer": "Tamang sagot",
  "pass": "Naabot mo ang pasadong marka!", "fail": "Kailangan ng 45 para pumasa. Subukan ulit.",
  "noReview": "Wala ka pang mali.", "your": "Sagot mo",
- "footer": "Sinuri ang mga batas noong Disyembre 2026. Maaaring magbago ang mga batas.", "about": "Tungkol sa site na ito", "report": "Mag-ulat ng mali"
+ "footer": "Sinuri ang mga batas noong Disyembre 2026. Maaaring magbago ang mga batas.", "about": "Tungkol sa site na ito", "report": "Mag-ulat ng mali",
+ "aboutText": [["Hindi ito mga opisyal na tanong","Ang lahat ng tanong ay isinulat nang hiwalay batay sa Road Traffic Act ng Japan at mga kaugnay na tuntunin. Hindi ginamit ang mga tanong ng pulis, driving school o mga biniling aklat. Laging tingnan ang impormasyon ng pulis sa iyong prefecture tungkol sa nilalaman, wika at proseso ng pagsusulit."],["Katumpakan","Sinuri ang mga batas noong Disyembre 2026. Maaaring magbago ang mga batas at maaaring may mali ang mga tanong. Hindi kami mananagot sa resulta ng paggamit ng site na ito."],["Privacy","Hindi mo kailangang ilagay ang pangalan o email mo. Ang napili mong wika at ang mga numero ng tanong na mali ka ay naka-save lamang sa iyong browser at hindi ipinapadala kahit saan. Sa ngayon ay walang analytics o ads."],["Mag-ulat ng mali","Kung may makita kang mali sa tanong o salin, sabihin sa amin sa GitHub kasama ang numero ng tanong."]]
 },
 q: {
 1: ["Kapag naging dilaw ang ilaw, hindi dapat lumampas ang drayber sa lugar ng paghinto, maliban kung masyado na siyang malapit dito para huminto nang ligtas.", "Ang dilaw ay karaniwang nangangahulugang huminto. Makakatuloy ka lang kung, nang maging dilaw, masyado ka nang malapit para huminto nang ligtas."],

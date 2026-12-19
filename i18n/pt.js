@@ -15,7 +15,8 @@ ui: {
  "correct": "Certo", "wrong": "Errado", "answer": "Resposta correta",
  "pass": "Você atingiu a nota de aprovação!", "fail": "São necessários 45 acertos. Tente de novo.",
  "noReview": "Ainda não há erros.", "your": "Sua resposta",
- "footer": "Leis verificadas em dezembro de 2026. As leis podem mudar.", "about": "Sobre este site", "report": "Informar erro"
+ "footer": "Leis verificadas em dezembro de 2026. As leis podem mudar.", "about": "Sobre este site", "report": "Informar erro",
+ "aboutText": [["Estas não são perguntas oficiais","Todas as perguntas foram escritas de forma independente, com base na Lei de Trânsito do Japão e regras relacionadas. Não usamos perguntas da polícia, de autoescolas nem de livros comerciais. Confira sempre as informações da polícia da sua província sobre o conteúdo, os idiomas e os procedimentos do teste."],["Precisão","As leis foram verificadas em dezembro de 2026. As leis podem mudar e as perguntas podem conter erros. Não nos responsabilizamos pelos resultados do uso deste site."],["Privacidade","Você nunca informa nome ou e-mail. O idioma escolhido e os números das perguntas que você errou ficam salvos apenas no seu navegador e não são enviados a lugar nenhum. No momento não usamos análise de acesso nem anúncios."],["Informar um erro","Se encontrar um erro em uma pergunta ou tradução, avise-nos pelo GitHub com o número da pergunta."]]
 },
 q: {
 1: ["Quando o sinal fica amarelo, o motorista não pode ultrapassar a posição de parada, a menos que já esteja tão perto dela que não consiga parar com segurança.", "Amarelo significa, em princípio, pare. Só pode seguir se, quando ficou amarelo, você já estava perto demais para parar com segurança."],

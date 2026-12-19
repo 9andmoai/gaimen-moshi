@@ -15,7 +15,8 @@ ui: {
  "correct": "Correcto", "wrong": "Incorrecto", "answer": "Respuesta correcta",
  "pass": "¡Alcanzaste la nota para aprobar!", "fail": "Necesitas 45 aciertos para aprobar. Inténtalo de nuevo.",
  "noReview": "Aún no tienes errores.", "your": "Tu respuesta",
- "footer": "Leyes revisadas: diciembre de 2026. Las leyes pueden cambiar.", "about": "Sobre este sitio", "report": "Informar de un error"
+ "footer": "Leyes revisadas: diciembre de 2026. Las leyes pueden cambiar.", "about": "Sobre este sitio", "report": "Informar de un error",
+ "aboutText": [["No son preguntas oficiales","Todas las preguntas se redactaron de forma independiente a partir de la Ley de Tráfico de Japón y normas relacionadas. No se usaron preguntas de la policía, autoescuelas ni libros comerciales. Consulte siempre la información de la policía de su prefectura sobre el contenido, los idiomas y los trámites del examen."],["Exactitud","Las leyes se revisaron a fecha de diciembre de 2026. Las leyes pueden cambiar y las preguntas pueden contener errores. No nos hacemos responsables de los resultados del uso de este sitio."],["Privacidad","Nunca introduce su nombre ni su correo. El idioma elegido y los números de las preguntas falladas se guardan solo en su navegador y no se envían a ningún sitio. Por ahora no usamos analítica ni anuncios."],["Informar de un error","Si encuentra un error en una pregunta o traducción, avísenos en GitHub indicando el número de la pregunta."]]
 },
 q: {
 1: ["Cuando el semáforo cambia a amarillo, el conductor no debe pasar la posición de parada, salvo que ya esté tan cerca que no pueda detenerse con seguridad.", "El amarillo significa, en principio, alto. Solo puedes seguir si, al cambiar a amarillo, estabas demasiado cerca para parar con seguridad."],
