@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外免切替 知識確認 無料模試 | Foreign License Conversion Practice Test</title>
+<meta name="description" content="外免切替（外国免許の切替）の知識確認の無料模試。2025年10月からの新形式（文章問題50問・90%以上で合格）に対応。日本語・English・Tiếng Việt。Free practice test for converting a foreign driver's license in Japan. Thi thử đổi bằng lái nước ngoài sang bằng lái Nhật Bản.">
+<meta name="keywords" content="外免切替,知識確認,模試,foreign license conversion Japan,gaimen kirikae,đổi bằng lái Nhật">
+<link rel="canonical" href="https://9andmoai.github.io/gaimen-moshi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="外免切替 知識確認 無料模試｜Japan License Conversion Practice Test">
+<meta property="og:description" content="新形式（文章問題50問・90%で合格）対応。日本語・English・Tiếng Việt。">
+<meta property="og:url" content="https://9andmoai.github.io/gaimen-moshi/">
+<meta property="og:image" content="https://9andmoai.github.io/gaimen-moshi/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f5fd1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--sub:#5b6575;--line:#dfe3ea;--accent:#1f5fd1;--ok:#1a8a4a;--ng:#c8372d;--warn:#fff6dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+html:not(:lang(ja)) body{font-family:"Segoe UI",Roboto,"Noto Sans","Nirmala UI","Myanmar Text","Leelawadee UI","Khmer UI","Microsoft YaHei","Malgun Gothic",Tahoma,Arial,sans-serif}
+html:lang(zh) body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+html:lang(ko) body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+html:not(:lang(ja)) .qja{font-family:"Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.qja{direction:ltr;text-align:start}
+.fb a,.ref a{color:inherit}
+.ans button{font-family:"Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+.langs{display:flex;gap:6px;align-items:center}
+.langs select{font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:60vw}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.notice{background:var(--warn);border-color:#f0dc9c;font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:14px;font:inherit;font-weight:600;cursor:pointer;margin:10px 0;background:var(--accent);color:#fff}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.meta{display:flex;justify-content:space-between;color:var(--sub);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 16px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.q{font-size:19px;font-weight:600;margin:8px 0}
+.qja{color:var(--sub);font-size:14px;margin-top:6px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.ans button{font-size:34px;line-height:1;padding:18px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.ans button.sel{border-color:var(--accent);background:#eaf1ff}
+.fb{margin-top:16px;padding:14px;border-radius:10px;font-size:15px}
+.fb.ok{background:#e7f6ec;color:#0f5c30}.fb.ng{background:#fdeceb;color:#8a2119}
+.ref{color:var(--sub);font-size:13px}
+.big{font-size:40px;font-weight:700;text-align:center;margin:8px 0}
+.pass{color:var(--ok)}.fail{color:var(--ng)}
+.list .item{border-top:1px solid var(--line);padding:12px 0}
+.list .item:first-child{border-top:0}
+label.tg{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--sub);margin-top:8px}
+footer{color:var(--sub);font-size:12px;text-align:center;padding:24px 16px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="t-title"></h1>
+  <label class="langs"><span aria-hidden="true">🌐</span><select id="langsel" aria-label="Language"></select></label>
+</div></header>
+
+<main class="wrap">
+  <!-- ホーム -->
+  <section id="home">
+    <div class="card">
+      <p id="t-lead"></p>
+      <ul id="t-facts"></ul>
+      <button class="btn" id="b-mock"></button>
+      <button class="btn ghost" id="b-practice"></button>
+      <button class="btn ghost" id="b-review"></button>
+      <label class="tg"><input type="checkbox" id="showja"> <span id="t-showja"></span></label>
+    </div>
+    <div class="card notice" id="t-notice"></div>
+  </section>
+
+  <!-- 出題 -->
+  <section id="quiz" class="hide">
+    <div class="card">
+      <div class="meta"><span id="qcount"></span><span id="qmode"></span></div>
+      <div class="bar"><i id="qbar"></i></div>
+      <div class="q" id="qtext"></div>
+      <div class="qja" id="qja"></div>
+      <div class="ans">
+        <button id="b-o" aria-label="True">○</button>
+        <button id="b-x" aria-label="False">×</button>
+      </div>
+      <div id="fb"></div>
+      <button class="btn" id="b-next" disabled></button>
+      <button class="btn ghost" id="b-quit"></button>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" class="hide">
+    <div class="card">
+      <div class="big" id="rscore"></div>
+      <p style="text-align:center" id="rmsg"></p>
+      <button class="btn" id="b-again"></button>
+      <button class="btn ghost" id="b-home"></button>
+    </div>
+    <div class="card list" id="rlist"></div>
+  </section>
+</main>
+
+<footer id="t-footer"></footer>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+name: "Report a mistake / 間違いの報告"
+description: "Wrong answer, wrong law, or a bad translation. 答え・条文・翻訳の間違い"
+title: "[Q?][lang] "
+labels: ["mistake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! You can write in any language. / どの言語で書いても大丈夫です。
+        Please do not write personal information (name, address, license number). / 個人情報は書かないでください。
+  - type: input
+    id: qid
+    attributes:
+      label: "Question number / 問題番号"
+      placeholder: "12"
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: "Language code / 言語コード"
+      description: "en, vi, zh, pt, tl, ne, id, ko, my, si, es, th, km, mn, ru, uk, hi, ur, ar, fa, ja"
+      placeholder: "vi"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What is wrong? / どこが違う？"
+      options:
+        - "Translation is wrong or unnatural / 翻訳が違う・不自然"
+        - "The answer (○/×) is wrong / 答えが違う"
+        - "The law or explanation is wrong or outdated / 条文や解説が違う・古い"
+        - "Other / その他"
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: "Details / 詳しく"
+      description: "What is wrong, and how should it say? / 何が違い、どう直すべきか"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: "Source (optional) / 根拠（任意）"
+      description: "e.g. e-Gov law article, police website / 例: e-Gov の条文、警察のページ"

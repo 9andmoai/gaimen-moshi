@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "How to contribute / 参加のしかた"
+    url: https://github.com/9andmoai/gaimen-moshi/blob/main/CONTRIBUTING.md
+    about: "Fix a translation in your browser. ブラウザだけで翻訳を直せます。"

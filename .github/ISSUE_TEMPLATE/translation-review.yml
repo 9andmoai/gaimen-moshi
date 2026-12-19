@@ -1,0 +1,30 @@
+name: "Translation review / 翻訳チェック"
+description: "I am a native speaker and checked a whole language. ネイティブとして言語全体を確認した"
+title: "[review][lang] "
+labels: ["translation", "review"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: "Language code / 言語コード"
+      placeholder: "ne"
+    validations:
+      required: true
+  - type: input
+    id: range
+    attributes:
+      label: "Questions checked / 確認した範囲"
+      placeholder: "UI + Q1–Q64"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Problems found / 見つけた問題"
+      description: "List: question number — current text — better text. 問題番号 — 今の文 — 直した文"
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: "Result / 結果"
+      options:
+        - label: "After these fixes, this language can be marked as reviewed. / 上の修正後、この言語を「確認済み」にしてよい"
